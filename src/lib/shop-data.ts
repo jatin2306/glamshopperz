@@ -46,13 +46,25 @@ const cats = [
 ];
 
 const names = [
-  "Pearl Blossom", "Rose Gold Charm", "Velvet Bow", "Crystal Drop", "Silk Ribbon",
-  "Vintage Bloom", "Golden Hour", "Petal Whisper", "Moonstone", "Ivory Muse",
-  "Amber Glow", "Blush Petal", "Aurora", "Chiffon Dream", "Satin Kiss",
+  "Pearl Blossom",
+  "Rose Gold Charm",
+  "Velvet Bow",
+  "Crystal Drop",
+  "Silk Ribbon",
+  "Vintage Bloom",
+  "Golden Hour",
+  "Petal Whisper",
+  "Moonstone",
+  "Ivory Muse",
+  "Amber Glow",
+  "Blush Petal",
+  "Aurora",
+  "Chiffon Dream",
+  "Satin Kiss",
 ];
 
 function seedRand(i: number) {
-  let x = Math.sin(i * 9999) * 10000;
+  const x = Math.sin(i * 9999) * 10000;
   return x - Math.floor(x);
 }
 
@@ -62,7 +74,14 @@ export const PRODUCTS: Product[] = Array.from({ length: 48 }, (_, i) => {
   const name = `${names[i % names.length]} ${cat.replace(/s$/, "")}`;
   const mrp = Math.round((399 + r * 1600) / 10) * 10 + 99;
   const price = Math.round(mrp * (0.4 + seedRand(i + 20) * 0.4));
-  const badges: Product["badge"][] = ["NEW", "BESTSELLER", "FLASH SALE", "TRENDING", undefined, undefined];
+  const badges: Product["badge"][] = [
+    "NEW",
+    "BESTSELLER",
+    "FLASH SALE",
+    "TRENDING",
+    undefined,
+    undefined,
+  ];
   return {
     id: `p-${i + 1}`,
     slug: `${name.toLowerCase().replace(/\s+/g, "-")}-${i + 1}`,
@@ -93,14 +112,16 @@ export const CATEGORIES = [
   { name: "Rubber Bands", image: img(shots[10]), count: 190 },
 ];
 
-export const findProduct = (slug: string) =>
-  PRODUCTS.find((p) => p.slug === slug) ?? PRODUCTS[0];
+export const findProduct = (slug: string) => PRODUCTS.find((p) => p.slug === slug) ?? PRODUCTS[0];
 
 export const byCategory = (cat: string) =>
   PRODUCTS.filter((p) => p.category.toLowerCase() === cat.toLowerCase());
 
-export const discount = (p: Product) =>
-  Math.round(((p.mrp - p.price) / p.mrp) * 100);
+export const discount = (p: Product) => Math.round(((p.mrp - p.price) / p.mrp) * 100);
 
 export const inr = (n: number) =>
-  new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
+  new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(n);

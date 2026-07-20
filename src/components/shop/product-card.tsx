@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { Heart, ShoppingBag, Eye, Star } from "lucide-react";
 import { discount, inr, type Product } from "@/lib/shop-data";
 import { cn } from "@/lib/utils";
@@ -8,8 +8,7 @@ export function ProductCard({ product, className }: { product: Product; classNam
   return (
     <div className={cn("group relative", className)}>
       <Link
-        to="/product/$slug"
-        params={{ slug: product.slug }}
+        href={`/product/${product.slug}`}
         className="block overflow-hidden rounded-3xl bg-secondary/40 aspect-[4/5] relative"
       >
         <img
@@ -35,10 +34,16 @@ export function ProductCard({ product, className }: { product: Product; classNam
           </span>
         )}
         <div className="absolute right-3 bottom-3 flex flex-col gap-2 opacity-0 translate-x-2 transition-all group-hover:opacity-100 group-hover:translate-x-0">
-          <button aria-label="Wishlist" className="h-9 w-9 grid place-items-center rounded-full bg-background/95 backdrop-blur shadow-soft hover:bg-primary hover:text-primary-foreground transition">
+          <button
+            aria-label="Wishlist"
+            className="h-9 w-9 grid place-items-center rounded-full bg-background/95 backdrop-blur shadow-soft hover:bg-primary hover:text-primary-foreground transition"
+          >
             <Heart className="h-4 w-4" />
           </button>
-          <button aria-label="Quick view" className="h-9 w-9 grid place-items-center rounded-full bg-background/95 backdrop-blur shadow-soft hover:bg-primary hover:text-primary-foreground transition">
+          <button
+            aria-label="Quick view"
+            className="h-9 w-9 grid place-items-center rounded-full bg-background/95 backdrop-blur shadow-soft hover:bg-primary hover:text-primary-foreground transition"
+          >
             <Eye className="h-4 w-4" />
           </button>
         </div>
@@ -54,7 +59,10 @@ export function ProductCard({ product, className }: { product: Product; classNam
           <span className="font-medium text-foreground">{product.rating.toFixed(1)}</span>
           <span>({product.reviews})</span>
         </div>
-        <Link to="/product/$slug" params={{ slug: product.slug }} className="mt-1 block text-sm font-medium line-clamp-1 hover:text-primary transition">
+        <Link
+          href={`/product/${product.slug}`}
+          className="mt-1 block text-sm font-medium line-clamp-1 hover:text-primary transition"
+        >
           {product.name}
         </Link>
         <div className="mt-1 flex items-baseline gap-2">

@@ -1,30 +1,19 @@
-import { Link } from "@tanstack/react-router";
-import {
-  Search,
-  Heart,
-  ShoppingBag,
-  User,
-  Menu,
-  ChevronDown,
-} from "lucide-react";
+"use client";
+
+import Link from "next/link";
+import { Search, Heart, ShoppingBag, User, Menu, ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { CATEGORIES } from "@/lib/shop-data";
 
 const nav = [
-  { label: "New In", to: "/category/$name", params: { name: "earrings" } },
+  { label: "New In", href: "/category/earrings" },
   {
     label: "Hair",
-    mega: [
-      "Hair Clips",
-      "Hair Clutches",
-      "Hair Bands",
-      "Scrunchies",
-      "Rubber Bands",
-    ],
+    mega: ["Hair Clips", "Hair Clutches", "Hair Bands", "Scrunchies", "Rubber Bands"],
   },
   { label: "Jewellery", mega: ["Earrings", "Necklaces", "Bracelets"] },
-  { label: "Offers", to: "/offers" },
-  { label: "About", to: "/about" },
+  { label: "Offers", href: "/offers" },
+  { label: "About", href: "/about" },
 ];
 
 export function AnnouncementBar() {
@@ -49,17 +38,10 @@ export function Header() {
       <AnnouncementBar />
       <header className="sticky top-0 z-40 glass-card border-b border-border/60">
         <div className="mx-auto max-w-7xl px-4 h-16 flex items-center gap-4">
-          <button
-            className="md:hidden"
-            onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Menu"
-          >
+          <button className="md:hidden" onClick={() => setMobileOpen((v) => !v)} aria-label="Menu">
             <Menu className="h-5 w-5" />
           </button>
-          <Link
-            to="/"
-            className="font-display text-2xl font-bold tracking-tight"
-          >
+          <Link href="/" className="font-display text-2xl font-bold tracking-tight">
             bloom<span className="text-primary">.</span>
           </Link>
           <nav className="hidden md:flex items-center gap-1 ml-8">
@@ -70,10 +52,9 @@ export function Header() {
                 onMouseEnter={() => setOpenMega(n.mega ? n.label : null)}
                 onMouseLeave={() => setOpenMega(null)}
               >
-                {n.to ? (
+                {n.href ? (
                   <Link
-                    to={n.to}
-                    params={n.params as any}
+                    href={n.href}
                     className="px-3 py-2 text-sm font-medium hover:text-primary transition"
                   >
                     {n.label}
@@ -94,10 +75,7 @@ export function Header() {
                           {n.mega.map((m) => (
                             <li key={m}>
                               <Link
-                                to="/category/$name"
-                                params={{
-                                  name: m.toLowerCase().replace(/\s+/g, "-"),
-                                }}
+                                href={`/category/${m.toLowerCase().replace(/\s+/g, "-")}`}
                                 className="text-sm hover:text-primary transition"
                               >
                                 {m}
@@ -107,7 +85,7 @@ export function Header() {
                         </ul>
                       </div>
                       <Link
-                        to="/offers"
+                        href="/offers"
                         className="relative rounded-2xl overflow-hidden aspect-[4/3]"
                       >
                         <img
@@ -117,12 +95,8 @@ export function Header() {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                         <div className="absolute bottom-3 left-3 text-white">
-                          <div className="text-[10px] tracking-widest">
-                            LIMITED
-                          </div>
-                          <div className="font-display text-lg font-semibold">
-                            Flash Sale
-                          </div>
+                          <div className="text-[10px] tracking-widest">LIMITED</div>
+                          <div className="font-display text-lg font-semibold">Flash Sale</div>
                         </div>
                       </Link>
                     </div>
@@ -133,28 +107,28 @@ export function Header() {
           </nav>
           <div className="ml-auto flex items-center gap-1">
             <Link
-              to="/search"
+              href="/search"
               className="h-10 px-3 rounded-full hover:bg-secondary transition inline-flex items-center gap-2 text-sm text-muted-foreground"
             >
               <Search className="h-4 w-4" />
               <span className="hidden lg:inline">Search 5000+ products</span>
             </Link>
             <Link
-              to="/account/wishlist"
+              href="/account/wishlist"
               className="h-10 w-10 grid place-items-center rounded-full hover:bg-secondary transition"
               aria-label="Wishlist"
             >
               <Heart className="h-5 w-5" />
             </Link>
             <Link
-              to="/account"
+              href="/account"
               className="h-10 w-10 grid place-items-center rounded-full hover:bg-secondary transition"
               aria-label="Account"
             >
               <User className="h-5 w-5" />
             </Link>
             <Link
-              to="/cart"
+              href="/cart"
               className="h-10 w-10 grid place-items-center rounded-full hover:bg-secondary transition relative"
               aria-label="Cart"
             >
@@ -170,8 +144,7 @@ export function Header() {
             {CATEGORIES.map((c) => (
               <Link
                 key={c.name}
-                to="/category/$name"
-                params={{ name: c.name.toLowerCase().replace(/\s+/g, "-") }}
+                href={`/category/${c.name.toLowerCase().replace(/\s+/g, "-")}`}
                 className="block py-2 text-sm"
                 onClick={() => setMobileOpen(false)}
               >
@@ -194,8 +167,8 @@ export function Footer() {
             bloom<span className="text-primary">.</span>
           </div>
           <p className="mt-3 text-sm text-muted-foreground max-w-sm">
-            Everyday accessories for the modern woman. Curated, considered, and
-            made to bloom with you.
+            Everyday accessories for the modern woman. Curated, considered, and made to bloom with
+            you.
           </p>
           <form className="mt-5 flex gap-2 max-w-sm">
             <input
@@ -234,10 +207,7 @@ export function Footer() {
       </div>
       <div className="border-t">
         <div className="mx-auto max-w-7xl px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
-          <div>
-            © {new Date().getFullYear()} Bloom Accessories. Handcrafted in
-            India.
-          </div>
+          <div>© {new Date().getFullYear()} Bloom Accessories. Handcrafted in India.</div>
           <div className="flex gap-4">
             <span>UPI</span>
             <span>Razorpay</span>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Fraunces } from "next/font/google";
-import { Providers } from "./providers";
+import { NavigationProgress } from "@/components/layout";
+import { siteConfig } from "@/config/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -17,15 +18,14 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   title: {
-    default: "Bloom — Women's Fashion Accessories",
-    template: "%s — Bloom",
+    default: `${siteConfig.name} — Hair, Beauty & Lifestyle`,
+    template: `%s — ${siteConfig.name}`,
   },
-  description:
-    "Shop 5000+ handpicked hair clips, scrunchies, earrings and everyday accessories. Free shipping, COD & flat 20% off.",
-  authors: [{ name: "Bloom" }],
+  description: siteConfig.description,
+  authors: [{ name: siteConfig.name }],
   openGraph: {
-    title: "Bloom — Women's Fashion Accessories",
-    description: "Everyday accessories for the modern woman. Curated, considered, made to bloom.",
+    title: `${siteConfig.name} — Hair, Beauty & Lifestyle`,
+    description: siteConfig.tagline,
     type: "website",
   },
   twitter: {
@@ -44,7 +44,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${fraunces.variable}`}>
       <body>
-        <Providers>{children}</Providers>
+        <NavigationProgress />
+        {children}
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Heart, ShoppingBag, Eye, Star } from "lucide-react";
-import { discount, inr, type Product } from "@/lib/shop-data";
+import { discount, inr } from "@/lib/data/products";
+import type { Product } from "@/types/shop";
 import { cn } from "@/lib/utils";
 
 export function ProductCard({ product, className }: { product: Product; className?: string }) {
